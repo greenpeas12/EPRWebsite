@@ -1,0 +1,322 @@
+build a fully responsive multi-section marketing website for Circulogy (circulogy.com), an e-waste supply chain and critical minerals recovery company. tagline: "act circular now." use HTML, CSS, and vanilla JS only — no frameworks, no build tools, single index.html file with embedded CSS and JS.
+
+BRAND SYSTEM
+fonts (load from google fonts):
+
+Poppins (weights: 300, 400, 500, 600)
+Fredoka One (for stat numbers only)
+
+colors (use CSS variables):
+css:root {
+  --teal: #34A08E;
+  --green: #5CAB3A;
+  --dark-turquoise: #0097B2;
+  --black: #111111;
+  --white: #FFFFFF;
+  --bg-light: #F5F5F5;
+  --text-muted: #555555;
+  --gradient-primary: linear-gradient(135deg, #0097B2, #34A08E, #5CAB3A);
+  --gradient-text: linear-gradient(135deg, #34A08E, #5CAB3A);
+}
+typography rules:
+
+H1: Poppins 300 (light), 72px desktop / 38px mobile
+H2: Poppins 300 (light), 52px desktop / 30px mobile
+H3: Poppins 600 (semibold), 22px desktop / 18px mobile
+body: Poppins 400, 16–18px
+eyebrow labels: Poppins 500, 12px, letter-spacing 0.12em, all-caps, color var(--teal)
+stat numbers: Fredoka One, 64px desktop / 44px mobile
+
+gradient text (apply to select heading words):
+css.gradient-text {
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+buttons:
+css.btn-primary {
+  background: var(--teal);
+  color: white;
+  padding: 14px 28px;
+  border-radius: 8px;
+  border: none;
+  font-family: Poppins;
+  font-weight: 500;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.btn-primary:hover { background: var(--dark-turquoise); }
+
+.btn-ghost {
+  background: transparent;
+  color: white;
+  padding: 14px 28px;
+  border-radius: 8px;
+  border: 2px solid white;
+  font-family: Poppins;
+  font-weight: 500;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-ghost:hover { background: white; color: var(--teal); }
+brand C-curve decoration: a large circle arc shape (div with border-radius, gradient background, partially clipped by overflow:hidden on parent) placed in corners of select sections. reusable class .c-curve — 500px diameter circle, gradient teal→green, positioned absolute, corner-anchored, pointer-events none.
+
+LAYOUT & RESPONSIVE
+css.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 80px;
+}
+@media (max-width: 768px) {
+  .container { padding: 0 20px; }
+}
+section { padding: 120px 0; }
+@media (max-width: 768px) { section { padding: 64px 0; } }
+grid system:
+
+3-col: display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; → at 768px collapses to 1-col
+2-col: grid-template-columns: repeat(2, 1fr); → collapses to 1-col at 768px
+flip card grid: repeat(3, 1fr) desktop → repeat(2, 1fr) tablet 768px → 1fr mobile 480px
+
+
+NAVIGATION
+sticky nav, full-width, top of page:
+
+starts: background: transparent
+on scroll past 80px: transitions to background: white; box-shadow: 0 2px 20px rgba(0,0,0,0.08)
+js: window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 80) })
+left: Circulogy logo — SVG or text lockup using the brand infinity-C icon + "Circulogy" wordmark in var(--teal), Poppins 500. since actual SVG may not be available, render as: <span class="logo-icon">⟳</span> <span class="logo-text">Circulogy<sup>™</sup></span> styled in teal. note for handoff: replace with actual SVG logo asset.
+center: nav links — "Why Circulogy", "What We Do", "Our Impact", "Partners", "Contact". Poppins 400, 15px, color #111 when scrolled / white when transparent. gap: 36px
+right: "Partner with us" — btn-primary, smaller padding (10px 20px)
+mobile: hide center links and CTA, show hamburger icon (3 lines, var(--teal)). tap opens full-screen overlay nav with stacked links + CTA button at bottom. overlay: white bg, links Poppins 500 24px, centered.
+
+
+SECTION 1 — HERO
+full viewport height (height: 100vh), position relative, overflow hidden.
+background: full-bleed image of close-up circuit board (use a high-quality unsplash URL as placeholder: https://images.unsplash.com/photo-1518770660439-4636190af475?w=1600). background-size: cover; background-position: center.
+dark overlay: ::before pseudo-element, background: linear-gradient(to right, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.3) 60%, rgba(0,0,0,0.1) 100%). this makes left side legible, right side shows image.
+content: positioned over overlay, left-aligned, max-width 580px, vertically centered (flexbox column, justify-content center), padding-left follows container margin. content:
+
+H1 (Poppins 300, white, 72px): "the world is running out of the materials that run the world."
+subhead (Poppins 400, rgba(255,255,255,0.85), 18px, line-height 1.7, max-width 480px, margin-top 20px): "circulogy recovers critical minerals and rare earth elements from end-of-life electronics — and builds the compliance infrastructure that makes it mandatory."
+CTA row (margin-top 36px, display flex, gap 16px): btn-primary "see what we do" + btn-ghost "our approach"
+
+mobile: overlay becomes rgba(0,0,0,0.6) uniform, content centered, H1 38px, both buttons stack full-width.
+NO logo inside hero body. nav handles the logo.
+
+SECTION 2 — MINERAL STORY
+bg: white. position relative, overflow hidden (for c-curve decoration).
+add .c-curve in bottom-right corner.
+eyebrow: "WHY WE EXIST"
+H2: "every device hides a mineral story." — "mineral story" gets .gradient-text class
+single line below (Poppins 400, var(--text-muted), 18px): "the materials powering the global economy are finite, recoverable, and being lost at scale."
+below: 3×2 flip card grid (6 cards total).
+FLIP CARD IMPLEMENTATION:
+html<div class="flip-card">
+  <div class="flip-card-inner">
+    <div class="flip-card-front">
+      <!-- bg image, mineral name, + button -->
+    </div>
+    <div class="flip-card-back">
+      <!-- white bg, description -->
+    </div>
+  </div>
+</div>
+css.flip-card {
+  height: 380px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+.flip-card-inner {
+  width: 100%; height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.5s ease;
+  border-radius: 12px;
+}
+.flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+.flip-card-front, .flip-card-back {
+  position: absolute;
+  width: 100%; height: 100%;
+  backface-visibility: hidden;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.flip-card-front {
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 24px;
+  background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.1) 60%);
+}
+.flip-card-back {
+  background: white;
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 32px;
+  border-top: 3px solid var(--teal);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+}
+js: card.addEventListener('click', () => card.classList.toggle('flipped'))
+the front has the bg image + dark gradient overlay + mineral name (Poppins 600, white, 28px) + small circular "+" button (24px, teal bg, white "+", bottom-right).
+the back has: mineral name (Poppins 600, var(--teal), 18px) at top, description (Poppins 400, #333, 16px, line-height 1.7), small brand icon below.
+6 CARDS — use these unsplash placeholder images:
+
+Copper / https://images.unsplash.com/photo-1601972599720-36938d4ecd31?w=600 (phone internals) / back: "Found in virtually every electronic device. One tonne of e-waste contains 10× more copper than a tonne of mined ore."
+Lithium / https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=600 (EV battery) / back: "The backbone of rechargeable batteries. Demand is projected to increase 40× by 2040."
+Cobalt / https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600 (laptop disassembly) / back: "Critical for battery cathodes. Over 70% of global supply comes from a single region — making recovery urgent."
+Gold / https://images.unsplash.com/photo-1624365169364-0640dd10e180?w=600 (circuit board macro) / back: "A tonne of mobile phones contains 300g of gold — 80× the concentration found in the richest gold mines."
+Indium / https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600 (screen/display) / back: "Used in every LCD and touchscreen. No viable synthetic substitute currently exists."
+Rare Earths / https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=600 (wind turbines) / back: "17 elements critical to motors, turbines, and defence. Less than 1% is currently recovered from e-waste."
+
+
+SECTION 3 — THE PROBLEM
+bg: var(--black) #111111. all text white.
+eyebrow: "WHERE THE SYSTEM FAILS" (var(--teal))
+H2 (Poppins 300, white): "broken at every stage."
+3 cards horizontal (dark bg #1C1C1C, border-radius 12px, padding 36px, border-top 3px solid var(--teal)):
+each card: circular icon container (56px, var(--teal) bg, white SVG icon inside, border-radius 50%) + H3 white + one sentence Poppins 400 rgba(255,255,255,0.7).
+
+"The Leakage" — "Most e-waste is burned or crude-dismantled. The minerals are gone."
+"The Compliance Gap" — "EPR is now law in 80+ countries. The infrastructure to comply doesn't exist at scale."
+"The Intelligence Gap" — "Recovered material can't find its buyer. The data layer doesn't exist."
+
+full-width pull quote below cards (margin-top 64px):
+html<div class="pull-quote">
+  <div class="pull-quote-bar"></div>
+  <p>"waste is not the problem. <em>broken material systems</em> are."</p>
+</div>
+css.pull-quote {
+  display: flex; align-items: center; gap: 24px;
+  max-width: 800px; margin: 64px auto 0;
+}
+.pull-quote-bar {
+  width: 4px; height: 80px; min-width: 4px;
+  background: var(--teal); border-radius: 2px;
+}
+.pull-quote p {
+  font-family: Poppins; font-weight: 300;
+  font-style: italic; font-size: 28px;
+  color: white; line-height: 1.4;
+}
+
+SECTION 4 — THE SOLUTION
+bg: white. c-curve decoration bottom-right.
+eyebrow: "THE CIRCULOGY SYSTEM"
+H2: "collection. compliance. recovery. markets."
+subline (Poppins 400, var(--text-muted), 18px): "one integrated system, powered by our AI EPR Intelligence Engine."
+3 service cards (white bg, border-radius 12px, box-shadow 0 2px 16px rgba(0,0,0,0.06), padding 36px, border-top 3px solid transparent, transition on hover):
+hover: border-top-color: var(--teal); box-shadow: 0 8px 32px rgba(0,0,0,0.1); transform: translateY(-4px)
+each card: circular icon (64px, alternating var(--teal)/var(--green)/var(--dark-turquoise) bg) + H3 + 2-line description + ghost-style text link "learn more →" in var(--teal)
+
+"Collection & Compliance" — "EPR compliance platform — multi-jurisdiction, audit-ready, end-to-end."
+"Recycling Operations" — "Supervised recycler network with AI-assisted material intake and quality control."
+"Secondary Materials Market" — "Graded recovered materials routed to OEM, commodity, and export buyers."
+
+
+SECTION 5 — GLOBAL SCALE
+bg: var(--gradient-primary). position relative overflow hidden. c-curve decoration top-right (white, opacity 0.15).
+eyebrow: "THE SCALE" (white)
+H2 (Poppins 300, black — brand rule: dark text on light gradient): "the numbers that define the opportunity."
+3 stat blocks in a flex row, centered, gap 80px:
+each: stat number (Fredoka One, 72px, black) + label (Poppins 400, 16px, white, margin-top 8px)
+
+"24M+" / "tonnes of e-waste generated across asia annually"
+"30+" / "critical minerals lost per tonne of unrecovered electronics"
+"80+" / "countries with mandatory EPR legislation now in effect"
+
+js counter animation on scroll (IntersectionObserver):
+jsconst counters = document.querySelectorAll('.stat-number');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      animateCounter(entry.target);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.5 });
+counters.forEach(c => observer.observe(c));
+
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target);
+  const suffix = el.dataset.suffix || '';
+  let current = 0;
+  const step = target / 60;
+  const timer = setInterval(() => {
+    current += step;
+    if (current >= target) { el.textContent = target + suffix; clearInterval(timer); }
+    else { el.textContent = Math.floor(current) + suffix; }
+  }, 16);
+}
+use data-target="24" data-suffix="M+" etc on each stat number element.
+mobile: stats stack vertically, centered.
+
+SECTION 6 — WHO WE SERVE
+bg: var(--bg-light) #F5F5F5
+eyebrow: "WHO WE WORK WITH"
+H2: "built for every player in the recovery chain."
+3 cards (white bg, border-radius 12px, padding 36px, box-shadow subtle):
+each: circular icon (56px) top-left + H3 + ONE line description (Poppins 400) + btn-primary CTA
+
+"Brands & Producers" / "EPR compliance, takeback programs, material stewardship." / "i'm a brand or producer"
+"Recyclers & Processors" / "Supervised network, guaranteed offtake, compliance built in." / "i'm a recycler"
+"Industrial Buyers" / "Verified, graded secondary materials with full chain-of-custody." / "i'm a materials buyer"
+
+
+SECTION 7 — RECOGNITION
+bg: white
+eyebrow: "RECOGNITION & PARTNERSHIPS"
+H2: "trusted by organizations that move at scale."
+logo row: flex, justify-content center, gap 64px, align-items center. each item: small label "green partner for" (Poppins 400, 11px, var(--text-muted), display block, margin-bottom 12px) + logo image. use placeholder rectangles (180×60px, bg #F0F0F0, border-radius 4px) with logo name text centered, for handoff replacement.
+thin #E8E8E8 divider below logo row (margin-top 48px). then: "accreditations & certifications" eyebrow label + 3 placeholder badge boxes (100×100px, dashed border var(--teal), border-radius 8px, centered "certification" text in var(--text-muted)).
+
+SECTION 8 — FOOTER CTA
+bg: var(--gradient-primary). text-align center. padding 100px 0.
+H2 (Poppins 300, black, 64px desktop / 36px mobile): "act circular now."
+subtext (Poppins 400, black, 18px, max-width 480px, margin 20px auto): "let's talk about where you fit in the system."
+CTA button: white fill, var(--teal) text, Poppins 500 — background: white; color: var(--teal); padding: 16px 36px; border-radius: 8px; font-weight: 500
+Circulogy logo (white text version, teal icon) bottom-left of section, absolute positioned.
+
+SECTION 9 — FOOTER
+bg: #111111. color: rgba(255,255,255,0.7). padding 60px 0.
+desktop: 4-col grid:
+col 1: Circulogy logo (white) + "act circular now" tagline (Poppins 300, rgba(255,255,255,0.5), 14px)
+col 2: "navigation" label (eyebrow style, teal) + links: Why Circulogy / What We Do / Our Impact / Partners / Contact — Poppins 400, 15px, rgba(255,255,255,0.7), hover white
+col 3: "contact" label + support@circulogy.com / +91 86509 07362 — white links
+col 4: "follow us" label + LinkedIn + Instagram @circulogy + "Circulogy CleanTech Pvt. Ltd." in small text
+bottom border: 1px solid rgba(255,255,255,0.1) above a copyright line: "© 2025 Circulogy CleanTech Pvt. Ltd. All rights reserved."
+mobile: all 4 cols stack single col, gap 36px.
+
+SCROLL ANIMATIONS
+use IntersectionObserver to add .visible class when elements enter viewport. apply to: section headings, cards, stat blocks, flip cards.
+css.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+stagger card animations using transition-delay: 0.1s, 0.2s, 0.3s on nth-child.
+
+FINAL REQUIREMENTS
+
+single index.html file, all CSS in <style> tag in head, all JS in <script> tag before </body>
+no external JS libraries, no frameworks
+all google fonts loaded via <link> in head
+fully responsive at 1440px, 768px, 390px
+smooth scroll: html { scroll-behavior: smooth; }
+all section IDs set for nav anchor links: #why, #what-we-do, #impact, #partners, #contact
+no placeholder lorem ipsum anywhere — use the real copy specified above
+image frames use the unsplash URLs specified — add loading="lazy" to all images
+code must be clean, well-commented by section
