@@ -1,0 +1,308 @@
+fix the following issues in the existing index.html. do not rewrite the whole file — apply these targeted fixes only.
+FIX 1 — nav height and hero overlap
+the nav must have a fixed height and the hero section must account for it so content never bleeds under the nav.
+cssnav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 72px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  padding: 0 60px;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+  background: transparent;
+}
+
+nav.scrolled {
+  background: #ffffff;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+}
+
+#hero {
+  height: 100vh;
+  min-height: 600px;
+  padding-top: 72px; /* exactly nav height */
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+}
+FIX 2 — logo: text only, no SVG, no icon
+replace whatever is rendering as the logo with this exact html:
+html<div class="logo">
+  Circulogy<sup>™</sup>
+</div>
+css.logo {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 22px;
+  color: #34A08E;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.logo sup {
+  font-size: 10px;
+  vertical-align: super;
+  color: #34A08E;
+}
+
+/* when nav is transparent (over hero), logo stays teal — it reads fine on dark image */
+nav.scrolled .logo { color: #34A08E; }
+FIX 3 — nav layout: logo left, links center, CTA right
+css.nav-inner {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 60px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.nav-links a {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  color: rgba(255,255,255,0.9);
+  text-decoration: none;
+  transition: color 0.2s;
+  white-space: nowrap;
+}
+
+nav.scrolled .nav-links a { color: #111111; }
+.nav-links a:hover { color: #34A08E; }
+FIX 4 — hero font sizes and proportions
+the H1 is too large and the hero content has no breathing room. apply these exact sizes:
+css.hero-content {
+  max-width: 560px;
+  padding-left: 0;
+}
+
+.hero-content h1 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 300;
+  font-size: 52px;        /* reduced from 72px */
+  line-height: 1.15;
+  color: #ffffff;
+  margin: 0 0 20px 0;
+  letter-spacing: -0.02em;
+}
+
+.hero-content .subhead {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.82);
+  margin: 0 0 36px 0;
+  max-width: 460px;
+}
+
+.hero-cta-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* desktop */
+@media (min-width: 1024px) {
+  .hero-content h1 { font-size: 58px; }
+}
+
+/* tablet */
+@media (max-width: 768px) {
+  .hero-content { max-width: 100%; text-align: center; }
+  .hero-content h1 { font-size: 36px; }
+  .hero-content .subhead { font-size: 15px; max-width: 100%; }
+  .hero-cta-row { justify-content: center; }
+  .nav-links { display: none; }
+}
+
+/* mobile */
+@media (max-width: 480px) {
+  .hero-content h1 { font-size: 30px; }
+  .hero-cta-row { flex-direction: column; }
+  .hero-cta-row button { width: 100%; }
+  nav { padding: 0 20px; }
+}
+FIX 5 — hero overlay gradient
+the overlay must darken the LEFT side where text sits, not the full image uniformly:
+css#hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(0,0,0,0.75) 0%,
+    rgba(0,0,0,0.50) 40%,
+    rgba(0,0,0,0.15) 70%,
+    rgba(0,0,0,0) 100%
+  );
+  z-index: 1;
+}
+
+#hero .hero-content {
+  position: relative;
+  z-index: 2; /* sits above the overlay */
+}
+FIX 6 — global section spacing and element sizing calibration
+everything is rendering too large. apply these global resets:
+css*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  color: #111111;
+  overflow-x: hidden;
+}
+
+section {
+  padding: 100px 0;
+}
+
+@media (max-width: 768px) {
+  section { padding: 64px 0; }
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 60px;
+}
+
+@media (max-width: 768px) {
+  .container { padding: 0 24px; }
+}
+
+h2 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 300;
+  font-size: 44px;
+  line-height: 1.2;
+  margin: 0 0 16px 0;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 768px) {
+  h2 { font-size: 28px; }
+}
+
+h3 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  margin: 0 0 10px 0;
+}
+
+p {
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0 0 16px 0;
+}
+
+.eyebrow {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #34A08E;
+  display: block;
+  margin-bottom: 16px;
+}
+
+/* card grids */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 48px;
+}
+
+@media (max-width: 900px) {
+  .card-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 560px) {
+  .card-grid { grid-template-columns: 1fr; }
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 32px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+  border-top: 3px solid transparent;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.card:hover {
+  border-top-color: #34A08E;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.10);
+  transform: translateY(-3px);
+}
+
+/* flip cards specifically */
+.flip-card { height: 320px; }
+
+/* stat numbers */
+.stat-number {
+  font-family: 'Fredoka One', cursive;
+  font-size: 56px;
+  line-height: 1;
+  color: #111111;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .stat-number { font-size: 40px; }
+}
+
+/* buttons */
+.btn-primary {
+  background: #34A08E;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  border: none;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.btn-primary:hover { background: #0097B2; }
+
+.btn-ghost {
+  background: transparent;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  border: 2px solid rgba(255,255,255,0.8);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.btn-ghost:hover { background: white; color: #34A08E; border-color: white; }
+apply all 6 fixes without changing any section content, copy, or structure. only CSS and the logo HTML change.
