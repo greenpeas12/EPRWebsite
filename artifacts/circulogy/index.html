@@ -217,7 +217,8 @@
     nav.scrolled .nav-arrow {
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23333' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
     }
-    .nav-links > li:hover .nav-arrow { transform: rotate(180deg); }
+    .nav-links > li:hover .nav-arrow,
+    .nav-links > li.open .nav-arrow { transform: rotate(180deg); }
 
     .dropdown {
       display: none;
@@ -234,7 +235,8 @@
       z-index: 200;
       border: 1px solid rgba(0,0,0,0.05);
     }
-    .nav-links > li:hover .dropdown { display: block; }
+    .nav-links > li:hover .dropdown,
+    .nav-links > li.open .dropdown { display: block; }
 
     .dropdown a {
       display: block;
@@ -330,7 +332,7 @@
       line-height: 1;
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 700px) {
       .nav-links { display: none; }
       .nav-eprtool { display: none; }
       .hamburger { display: flex; }
@@ -378,7 +380,8 @@
     .hero-sub {
       font-size: 15px;
       line-height: 1.75;
-      color: rgba(255,255,255,0.75);
+      color: rgba(255,255,255,0.92);
+      text-shadow: 0 1px 4px rgba(0,0,0,0.5);
       max-width: 420px;
       margin-bottom: 32px;
     }
@@ -412,7 +415,7 @@
     .flip-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+      gap: 10px;
     }
     @media (max-width: 860px) { .flip-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 520px) { .flip-grid { grid-template-columns: 1fr; } }
@@ -1396,6 +1399,24 @@
     const nav = document.getElementById('main-nav');
     window.addEventListener('scroll', () => {
       nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // dropdown click toggle (supplements CSS hover)
+    document.querySelectorAll('.nav-links > li').forEach(li => {
+      const toggle = li.querySelector('a');
+      const dropdown = li.querySelector('.dropdown');
+      if (!dropdown) return;
+      toggle.addEventListener('click', (e) => {
+        e.preventDefault();
+        const isOpen = li.classList.contains('open');
+        document.querySelectorAll('.nav-links > li.open').forEach(el => el.classList.remove('open'));
+        if (!isOpen) li.classList.add('open');
+      });
+    });
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.nav-links')) {
+        document.querySelectorAll('.nav-links > li.open').forEach(el => el.classList.remove('open'));
+      }
     });
 
     // fade-up on scroll
