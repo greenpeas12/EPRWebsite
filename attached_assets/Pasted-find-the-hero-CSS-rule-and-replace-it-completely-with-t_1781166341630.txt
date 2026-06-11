@@ -1,0 +1,190 @@
+find the #hero CSS rule and replace it completely with the following. also add all the animation classes listed. do not touch any other section.
+step 1 — replace the #hero rule entirely
+find this exact pattern in the CSS (whatever currently sets the hero background-image):
+css#hero {
+  height: 100vh;
+  ...
+  background-image: url(...);
+  background-size: cover;
+  background-position: center;
+}
+replace with:
+css#hero {
+  height: 100vh;
+  min-height: 580px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #080f0d;
+}
+step 2 — remove the #hero::before overlay rule if it exists
+delete any rule that looks like:
+css#hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(...rgba(0,0,0...)...);
+  z-index: 1;
+}
+step 3 — add these CSS rules in the style tag, directly after the #hero rule
+css/* hero animated background layer */
+#hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(0,151,178,0.20) 0%, transparent 58%),
+    radial-gradient(ellipse at 78% 18%, rgba(92,171,58,0.14) 0%, transparent 52%),
+    radial-gradient(ellipse at 58% 82%, rgba(52,160,142,0.12) 0%, transparent 48%);
+  animation: heroBgShift 14s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+@keyframes heroBgShift {
+  0%   { opacity: 0.6; transform: scale(1) translateX(0); }
+  100% { opacity: 1;   transform: scale(1.1) translateX(-20px); }
+}
+
+/* floating mineral orbs */
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+}
+.hero-orb-1 {
+  width: 380px; height: 380px;
+  top: -60px; right: 5%;
+  background: radial-gradient(circle at 40% 40%, rgba(0,151,178,0.18) 0%, transparent 65%);
+  animation: orbFloat1 16s ease-in-out infinite;
+}
+.hero-orb-2 {
+  width: 240px; height: 240px;
+  bottom: 10%; right: 22%;
+  background: radial-gradient(circle at 50% 50%, rgba(92,171,58,0.16) 0%, transparent 65%);
+  animation: orbFloat2 20s ease-in-out infinite;
+}
+.hero-orb-3 {
+  width: 160px; height: 160px;
+  top: 50%; right: 6%;
+  background: radial-gradient(circle at 50% 50%, rgba(52,160,142,0.22) 0%, transparent 65%);
+  animation: orbFloat3 11s ease-in-out infinite;
+}
+.hero-orb-4 {
+  width: 90px; height: 90px;
+  top: 22%; right: 38%;
+  background: radial-gradient(circle at 50% 50%, rgba(0,151,178,0.32) 0%, transparent 65%);
+  animation: orbFloat4 9s ease-in-out infinite;
+}
+.hero-orb-5 {
+  width: 50px; height: 50px;
+  top: 70%; right: 55%;
+  background: radial-gradient(circle at 50% 50%, rgba(92,171,58,0.28) 0%, transparent 65%);
+  animation: orbFloat3 7s ease-in-out infinite 3s;
+}
+
+@keyframes orbFloat1 {
+  0%,100% { transform: translate(0px, 0px); }
+  30%     { transform: translate(-28px, 22px); }
+  65%     { transform: translate(18px, -16px); }
+}
+@keyframes orbFloat2 {
+  0%,100% { transform: translate(0px, 0px); }
+  40%     { transform: translate(24px, -32px); }
+  70%     { transform: translate(-16px, 12px); }
+}
+@keyframes orbFloat3 {
+  0%,100% { transform: translate(0px, 0px); }
+  50%     { transform: translate(-20px, -24px); }
+}
+@keyframes orbFloat4 {
+  0%,100% { transform: translate(0px, 0px) scale(1); }
+  50%     { transform: translate(14px, 18px) scale(1.25); }
+}
+
+/* drifting particles */
+.hero-particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+}
+.hero-particle:nth-child(1)  { width:3px;height:3px;top:18%;left:62%;background:rgba(52,160,142,0.7);  animation:pDrift 9s  ease-in-out infinite; }
+.hero-particle:nth-child(2)  { width:2px;height:2px;top:40%;left:75%;background:rgba(0,151,178,0.8);   animation:pDrift 13s ease-in-out infinite 2s; }
+.hero-particle:nth-child(3)  { width:4px;height:4px;top:65%;left:55%;background:rgba(92,171,58,0.6);   animation:pDrift 11s ease-in-out infinite 1s; }
+.hero-particle:nth-child(4)  { width:2px;height:2px;top:30%;left:85%;background:rgba(52,160,142,0.5);  animation:pDrift 7s  ease-in-out infinite 3s; }
+.hero-particle:nth-child(5)  { width:3px;height:3px;top:75%;left:70%;background:rgba(0,151,178,0.6);   animation:pDrift 15s ease-in-out infinite 0.5s; }
+.hero-particle:nth-child(6)  { width:2px;height:2px;top:50%;left:90%;background:rgba(52,160,142,0.4);  animation:pDrift 10s ease-in-out infinite 4s; }
+.hero-particle:nth-child(7)  { width:3px;height:3px;top:85%;left:45%;background:rgba(92,171,58,0.5);   animation:pDrift 12s ease-in-out infinite 1.5s; }
+.hero-particle:nth-child(8)  { width:2px;height:2px;top:12%;left:80%;background:rgba(0,151,178,0.5);   animation:pDrift 8s  ease-in-out infinite 2.5s; }
+.hero-particle:nth-child(9)  { width:3px;height:3px;top:35%;left:58%;background:rgba(52,160,142,0.6);  animation:pDrift 10s ease-in-out infinite 3.5s; }
+.hero-particle:nth-child(10) { width:2px;height:2px;top:58%;left:82%;background:rgba(92,171,58,0.4);   animation:pDrift 14s ease-in-out infinite 1s; }
+
+@keyframes pDrift {
+  0%,100% { transform:translate(0,0) scale(1);   opacity:0.5; }
+  25%     { transform:translate(-9px,-13px) scale(1.4); opacity:1; }
+  50%     { transform:translate(7px,-7px) scale(0.7);  opacity:0.3; }
+  75%     { transform:translate(-5px,11px) scale(1.2); opacity:0.8; }
+}
+
+/* flowing connection lines */
+.hero-line {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  height: 1px;
+  border-radius: 1px;
+  animation: lPulse 7s ease-in-out infinite;
+}
+.hero-line-1 { width:200px; top:26%; right:16%; transform:rotate(-20deg); background:linear-gradient(90deg,transparent,rgba(52,160,142,0.4),transparent); animation-delay:0s; }
+.hero-line-2 { width:130px; top:50%; right:26%; transform:rotate(14deg);  background:linear-gradient(90deg,transparent,rgba(0,151,178,0.35),transparent); animation-delay:2.5s; }
+.hero-line-3 { width:100px; top:68%; right:10%; transform:rotate(-9deg);  background:linear-gradient(90deg,transparent,rgba(92,171,58,0.3),transparent); animation-delay:5s; }
+.hero-line-4 { width:160px; top:38%; right:45%; transform:rotate(6deg);   background:linear-gradient(90deg,transparent,rgba(52,160,142,0.25),transparent); animation-delay:1.5s; }
+
+@keyframes lPulse {
+  0%,100% { opacity:0.15; }
+  50%     { opacity:0.65; }
+}
+
+/* ensure hero text stays above all animation layers */
+#hero .container { position: relative; z-index: 2; }
+
+@media (max-width: 768px) {
+  .hero-orb-2, .hero-orb-3, .hero-orb-4, .hero-orb-5 { display: none; }
+  .hero-orb-1 { width: 220px; height: 220px; }
+  .hero-line-3, .hero-line-4 { display: none; }
+}
+step 4 — replace the hero HTML <section id="hero"> block entirely with this
+html<section id="hero">
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-orb hero-orb-3"></div>
+  <div class="hero-orb hero-orb-4"></div>
+  <div class="hero-orb hero-orb-5"></div>
+  <div class="hero-particle"></div>
+  <div class="hero-particle"></div>
+  <div class="hero-particle"></div>
+  <div class="hero-particle"></div>
+  <div class="hero-particle"></div>
+  <div class="hero-particle"></div>
+  <div class="hero-particle"></div>
+  <div class="hero-particle"></div>
+  <div class="hero-particle"></div>
+  <div class="hero-particle"></div>
+  <div class="hero-line hero-line-1"></div>
+  <div class="hero-line hero-line-2"></div>
+  <div class="hero-line hero-line-3"></div>
+  <div class="hero-line hero-line-4"></div>
+  <div class="container">
+    <div class="hero-content">
+      <h1>the world is running out of the materials that run the world.</h1>
+      <p class="hero-sub">circulogy recovers critical minerals and rare earth elements from end-of-life electronics — and builds the compliance infrastructure that makes it mandatory.</p>
+      <div class="hero-cta-row">
+        <a href="#circulogy-loop" class="btn-primary">see what we do</a>
+        <a href="#approach" class="btn-ghost-white">our approach</a>
+      </div>
+    </div>
+  </div>
+</section>
+do not change anything else in the file. only the hero section CSS and HTML.
