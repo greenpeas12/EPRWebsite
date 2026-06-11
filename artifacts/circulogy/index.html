@@ -217,15 +217,14 @@
     nav.scrolled .nav-arrow {
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23333' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
     }
-    .nav-links > li:hover .nav-arrow,
-    .nav-links > li.open .nav-arrow { transform: rotate(180deg); }
+    .nav-links > li:hover .nav-arrow { transform: rotate(180deg); }
 
     .dropdown {
       display: none;
       position: absolute;
       top: calc(100% + 8px);
       left: 0;
-      min-width: 200px;
+      min-width: 210px;
       background: rgba(255,255,255,0.97);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
@@ -235,8 +234,7 @@
       z-index: 200;
       border: 1px solid rgba(0,0,0,0.05);
     }
-    .nav-links > li:hover .dropdown,
-    .nav-links > li.open .dropdown { display: block; }
+    .nav-links > li:hover .dropdown { display: block; }
 
     .dropdown a {
       display: block;
@@ -332,7 +330,7 @@
       line-height: 1;
     }
 
-    @media (max-width: 700px) {
+    @media (max-width: 860px) {
       .nav-links { display: none; }
       .nav-eprtool { display: none; }
       .hamburger { display: flex; }
@@ -347,22 +345,78 @@
       display: flex;
       align-items: center;
       overflow: hidden;
-      background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?w=1800&q=80');
-      background-size: cover;
-      background-position: center;
+      background: #0a0f0e;
     }
-    #hero::before {
+
+    #hero::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        105deg,
-        rgba(0,0,0,0.80) 0%,
-        rgba(0,0,0,0.52) 45%,
-        rgba(0,0,0,0.08) 100%
-      );
+      background: radial-gradient(ellipse at 20% 50%, rgba(0,151,178,0.18) 0%, transparent 60%),
+                  radial-gradient(ellipse at 80% 20%, rgba(92,171,58,0.12) 0%, transparent 55%),
+                  radial-gradient(ellipse at 60% 80%, rgba(52,160,142,0.10) 0%, transparent 50%);
+      animation: bgShift 12s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+    @keyframes bgShift {
+      0%   { opacity: 0.7; transform: scale(1); }
+      100% { opacity: 1; transform: scale(1.08); }
+    }
+
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
       z-index: 1;
     }
+    .hero-orb-1 { width:320px; height:320px; background:radial-gradient(circle,rgba(0,151,178,0.22) 0%,transparent 70%); top:10%; right:15%; animation:orbFloat1 14s ease-in-out infinite; }
+    .hero-orb-2 { width:200px; height:200px; background:radial-gradient(circle,rgba(92,171,58,0.18) 0%,transparent 70%); bottom:20%; right:30%; animation:orbFloat2 18s ease-in-out infinite; }
+    .hero-orb-3 { width:140px; height:140px; background:radial-gradient(circle,rgba(52,160,142,0.25) 0%,transparent 70%); top:55%; right:8%; animation:orbFloat3 10s ease-in-out infinite; }
+    .hero-orb-4 { width:80px; height:80px; background:radial-gradient(circle,rgba(0,151,178,0.35) 0%,transparent 70%); top:25%; right:40%; animation:orbFloat4 8s ease-in-out infinite; }
+
+    @keyframes orbFloat1 { 0%,100%{transform:translate(0,0)} 33%{transform:translate(-24px,18px)} 66%{transform:translate(16px,-12px)} }
+    @keyframes orbFloat2 { 0%,100%{transform:translate(0,0)} 40%{transform:translate(20px,-28px)} 70%{transform:translate(-14px,10px)} }
+    @keyframes orbFloat3 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-18px,-22px)} }
+    @keyframes orbFloat4 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(12px,16px) scale(1.2)} }
+
+    .hero-particle {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      background: rgba(52,160,142,0.5);
+    }
+    .hero-particle:nth-child(1)  { width:3px;height:3px;top:18%;left:62%;animation:particleDrift 9s  ease-in-out infinite; }
+    .hero-particle:nth-child(2)  { width:2px;height:2px;top:40%;left:75%;animation:particleDrift 13s ease-in-out infinite 2s;background:rgba(0,151,178,0.6); }
+    .hero-particle:nth-child(3)  { width:4px;height:4px;top:65%;left:55%;animation:particleDrift 11s ease-in-out infinite 1s;background:rgba(92,171,58,0.5); }
+    .hero-particle:nth-child(4)  { width:2px;height:2px;top:30%;left:85%;animation:particleDrift 7s  ease-in-out infinite 3s; }
+    .hero-particle:nth-child(5)  { width:3px;height:3px;top:75%;left:70%;animation:particleDrift 15s ease-in-out infinite 0.5s;background:rgba(0,151,178,0.4); }
+    .hero-particle:nth-child(6)  { width:2px;height:2px;top:50%;left:90%;animation:particleDrift 10s ease-in-out infinite 4s; }
+    .hero-particle:nth-child(7)  { width:3px;height:3px;top:85%;left:45%;animation:particleDrift 12s ease-in-out infinite 1.5s;background:rgba(52,160,142,0.3); }
+    .hero-particle:nth-child(8)  { width:2px;height:2px;top:12%;left:80%;animation:particleDrift 8s  ease-in-out infinite 2.5s; }
+    @keyframes particleDrift {
+      0%,100%{transform:translate(0,0) scale(1);opacity:0.6}
+      25%{transform:translate(-8px,-12px) scale(1.3);opacity:1}
+      50%{transform:translate(6px,-6px) scale(0.8);opacity:0.4}
+      75%{transform:translate(-4px,10px) scale(1.1);opacity:0.8}
+    }
+
+    .hero-line {
+      position: absolute;
+      pointer-events: none;
+      z-index: 1;
+      border-radius: 1px;
+      background: linear-gradient(90deg, transparent, rgba(52,160,142,0.3), transparent);
+      animation: linePulse 6s ease-in-out infinite;
+    }
+    .hero-line-1 { width:180px;height:1px;top:28%;right:18%;transform:rotate(-18deg);animation-delay:0s; }
+    .hero-line-2 { width:120px;height:1px;top:52%;right:28%;transform:rotate(12deg);animation-delay:2s; }
+    .hero-line-3 { width:90px;height:1px;top:68%;right:12%;transform:rotate(-8deg);animation-delay:4s;background:linear-gradient(90deg,transparent,rgba(0,151,178,0.25),transparent); }
+    @keyframes linePulse {
+      0%,100%{opacity:0.2}
+      50%{opacity:0.7}
+    }
+
     .hero-content {
       position: relative;
       z-index: 2;
@@ -380,8 +434,7 @@
     .hero-sub {
       font-size: 15px;
       line-height: 1.75;
-      color: rgba(255,255,255,0.92);
-      text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+      color: rgba(255,255,255,0.68);
       max-width: 420px;
       margin-bottom: 32px;
     }
@@ -392,10 +445,13 @@
       .hero-content h1 { font-size: 28px; }
       .hero-sub { font-size: 13px; max-width: 100%; }
       .hero-cta-row { justify-content: center; }
+      .hero-orb-1 { width: 200px; height: 200px; }
+      .hero-orb-2, .hero-orb-3, .hero-orb-4 { display: none; }
     }
     @media (max-width: 480px) {
       .hero-cta-row { flex-direction: column; }
       .hero-cta-row a { width: 100%; justify-content: center; }
+      .hero-content h1 { font-size: 26px; }
     }
 
     /* ===================== MINERALS ===================== */
@@ -434,7 +490,8 @@
       transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
       border-radius: 10px;
     }
-    .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+    .flip-card:hover .flip-card-inner { transform: rotateY(180deg); }
+    .flip-card.tapped .flip-card-inner { transform: rotateY(180deg); }
 
     .flip-card-front,
     .flip-card-back {
@@ -473,36 +530,24 @@
     .flip-front-content {
       position: relative;
       z-index: 2;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
     }
 
     .flip-card-front h3 {
       color: white;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 600;
       margin: 0;
       letter-spacing: -0.01em;
     }
 
-    .flip-btn {
-      width: 26px; height: 26px;
-      background: rgba(255,255,255,0.15);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(255,255,255,0.25);
-      border-radius: 50%;
-      color: white;
-      font-size: 15px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      line-height: 1;
-      transition: background 0.2s;
-      font-style: normal;
+    .flip-hint {
+      font-size: 10px;
+      color: rgba(255,255,255,0.55);
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      display: block;
+      margin-top: 4px;
     }
-    .flip-card:hover .flip-btn { background: rgba(52,160,142,0.6); }
 
     .flip-card-back {
       background: white;
@@ -945,32 +990,24 @@
 
       <ul class="nav-links">
         <li>
-          <a href="#serve">Know Us</a>
+          <a href="solutions.html">Solutions</a>
         </li>
         <li>
-          <a href="#">Resources <span class="nav-arrow"></span></a>
+          <a href="#">Products <span class="nav-arrow"></span></a>
           <div class="dropdown">
-            <a href="#">Blogs</a>
-            <a href="#">Webinars</a>
-            <a href="#">Impact</a>
-            <a href="#">Our Stories</a>
+            <a href="products-takeback.html">Takeback Program</a>
+            <a href="products-ewaste.html">E-Waste Management</a>
+            <a href="products-compliance.html">Compliance</a>
+            <a href="products-awareness.html">Awareness Programs</a>
+            <a href="products-secondary.html">Secondary Material Selling</a>
           </div>
         </li>
         <li>
-          <a href="#">Solutions <span class="nav-arrow"></span></a>
-          <div class="dropdown">
-            <a href="#serve">For Recyclers</a>
-            <a href="#serve">For Importers</a>
-            <a href="#serve">For Producers &amp; Brands</a>
-            <a href="#serve">For Industrial Buyers</a>
-          </div>
-        </li>
-        <li>
-          <a href="#circulogy-loop">Products</a>
+          <a href="about.html">About Us</a>
         </li>
       </ul>
 
-      <a href="#footer-cta" class="nav-eprtool">
+      <a href="eprtool.html" class="nav-eprtool">
         EPRTool <span class="eprtool-arrow">→</span>
       </a>
 
@@ -984,15 +1021,29 @@
   <div class="mobile-nav-overlay" id="mobileNav">
     <button class="mobile-close"
       onclick="document.getElementById('mobileNav').classList.remove('open')">✕</button>
-    <a href="#serve" onclick="document.getElementById('mobileNav').classList.remove('open')">Know Us</a>
-    <a href="#" onclick="document.getElementById('mobileNav').classList.remove('open')">Resources</a>
-    <a href="#serve" onclick="document.getElementById('mobileNav').classList.remove('open')">Solutions</a>
-    <a href="#circulogy-loop" onclick="document.getElementById('mobileNav').classList.remove('open')">Products</a>
-    <a href="#footer-cta" class="btn-primary" onclick="document.getElementById('mobileNav').classList.remove('open')">EPRTool →</a>
+    <a href="solutions.html" onclick="document.getElementById('mobileNav').classList.remove('open')">Solutions</a>
+    <a href="#" onclick="document.getElementById('mobileNav').classList.remove('open')">Products</a>
+    <a href="about.html" onclick="document.getElementById('mobileNav').classList.remove('open')">About Us</a>
+    <a href="eprtool.html" class="btn-primary" onclick="document.getElementById('mobileNav').classList.remove('open')">EPRTool →</a>
   </div>
 
   <!-- SECTION 1: HERO -->
   <section id="hero">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-orb hero-orb-3"></div>
+    <div class="hero-orb hero-orb-4"></div>
+    <div class="hero-particle"></div>
+    <div class="hero-particle"></div>
+    <div class="hero-particle"></div>
+    <div class="hero-particle"></div>
+    <div class="hero-particle"></div>
+    <div class="hero-particle"></div>
+    <div class="hero-particle"></div>
+    <div class="hero-particle"></div>
+    <div class="hero-line hero-line-1"></div>
+    <div class="hero-line hero-line-2"></div>
+    <div class="hero-line hero-line-3"></div>
     <div class="container">
       <div class="hero-content">
         <h1>the world is running out of the materials that run the world.</h1>
@@ -1015,98 +1066,92 @@
       </div>
       <div class="flip-grid">
 
-        <div class="flip-card fade-up" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card fade-up">
           <div class="flip-card-inner">
             <div class="flip-card-front" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80')">
               <div class="flip-front-content">
                 <h3>Copper</h3>
-                <span class="flip-btn">+</span>
+                <span class="flip-hint">hover to discover</span>
               </div>
             </div>
             <div class="flip-card-back">
               <span class="flip-mineral-name">Copper</span>
               <p>Found in virtually every electronic device. One tonne of e-waste contains 10× more copper than a tonne of mined ore.</p>
-              <button class="flip-back-btn" onclick="event.stopPropagation();this.closest('.flip-card').classList.remove('flipped')">← back</button>
             </div>
           </div>
         </div>
 
-        <div class="flip-card fade-up" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card fade-up">
           <div class="flip-card-inner">
             <div class="flip-card-front" style="background-image:url('https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=600&q=80')">
               <div class="flip-front-content">
                 <h3>Lithium</h3>
-                <span class="flip-btn">+</span>
+                <span class="flip-hint">hover to discover</span>
               </div>
             </div>
             <div class="flip-card-back">
               <span class="flip-mineral-name">Lithium</span>
               <p>The backbone of rechargeable batteries. Global demand is projected to increase 40× by 2040.</p>
-              <button class="flip-back-btn" onclick="event.stopPropagation();this.closest('.flip-card').classList.remove('flipped')">← back</button>
             </div>
           </div>
         </div>
 
-        <div class="flip-card fade-up" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card fade-up">
           <div class="flip-card-inner">
             <div class="flip-card-front" style="background-image:url('https://images.unsplash.com/photo-1588508065123-287b28e013da?w=600&q=80')">
               <div class="flip-front-content">
                 <h3>Cobalt</h3>
-                <span class="flip-btn">+</span>
+                <span class="flip-hint">hover to discover</span>
               </div>
             </div>
             <div class="flip-card-back">
               <span class="flip-mineral-name">Cobalt</span>
               <p>Critical for battery cathodes. Over 70% of global supply comes from a single region — making recovery urgent.</p>
-              <button class="flip-back-btn" onclick="event.stopPropagation();this.closest('.flip-card').classList.remove('flipped')">← back</button>
             </div>
           </div>
         </div>
 
-        <div class="flip-card fade-up" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card fade-up">
           <div class="flip-card-inner">
             <div class="flip-card-front" style="background-image:url('https://images.unsplash.com/photo-1610375461246-83df859d849d?w=600&q=80')">
               <div class="flip-front-content">
                 <h3>Gold</h3>
-                <span class="flip-btn">+</span>
+                <span class="flip-hint">hover to discover</span>
               </div>
             </div>
             <div class="flip-card-back">
               <span class="flip-mineral-name">Gold</span>
               <p>A tonne of mobile phones contains 300g of gold — 80× the concentration found in the richest gold mines.</p>
-              <button class="flip-back-btn" onclick="event.stopPropagation();this.closest('.flip-card').classList.remove('flipped')">← back</button>
             </div>
           </div>
         </div>
 
-        <div class="flip-card fade-up" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card fade-up">
           <div class="flip-card-inner">
             <div class="flip-card-front" style="background-image:url('https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&q=80')">
               <div class="flip-front-content">
                 <h3>Indium</h3>
-                <span class="flip-btn">+</span>
+                <span class="flip-hint">hover to discover</span>
               </div>
             </div>
             <div class="flip-card-back">
               <span class="flip-mineral-name">Indium</span>
               <p>Used in every LCD and touchscreen. No viable synthetic substitute currently exists.</p>
-              <button class="flip-back-btn" onclick="event.stopPropagation();this.closest('.flip-card').classList.remove('flipped')">← back</button>
             </div>
           </div>
         </div>
 
-        <div class="flip-card fade-up" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card fade-up">
           <div class="flip-card-inner">
             <div class="flip-card-front" style="background-image:url('https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=600&q=80')">
               <div class="flip-front-content">
                 <h3>Rare Earths</h3>
-                <span class="flip-btn">+</span>
+                <span class="flip-hint">hover to discover</span>
               </div>
             </div>
             <div class="flip-card-back">
               <span class="flip-mineral-name">Rare Earth Elements</span>
               <p>17 elements critical to motors, turbines, and defence. Less than 1% is currently recovered from e-waste.</p>
-              <button class="flip-back-btn" onclick="event.stopPropagation();this.closest('.flip-card').classList.remove('flipped')">← back</button>
             </div>
           </div>
         </div>
@@ -1400,24 +1445,6 @@
       nav.classList.toggle('scrolled', window.scrollY > 60);
     });
 
-    // dropdown click toggle (supplements CSS hover)
-    document.querySelectorAll('.nav-links > li').forEach(li => {
-      const toggle = li.querySelector('a');
-      const dropdown = li.querySelector('.dropdown');
-      if (!dropdown) return;
-      toggle.addEventListener('click', (e) => {
-        e.preventDefault();
-        const isOpen = li.classList.contains('open');
-        document.querySelectorAll('.nav-links > li.open').forEach(el => el.classList.remove('open'));
-        if (!isOpen) li.classList.add('open');
-      });
-    });
-    document.addEventListener('click', (e) => {
-      if (!e.target.closest('.nav-links')) {
-        document.querySelectorAll('.nav-links > li.open').forEach(el => el.classList.remove('open'));
-      }
-    });
-
     // fade-up on scroll
     const fadeEls = document.querySelectorAll('.fade-up');
     const fadeObserver = new IntersectionObserver((entries) => {
@@ -1462,6 +1489,18 @@
       });
     }, { threshold: 0.5 });
     document.querySelectorAll('.stat-number').forEach(el => statObserver.observe(el));
+
+    // touch device fallback — tap toggles .tapped since hover doesn't fire on touch
+    if ('ontouchstart' in window) {
+      document.querySelectorAll('.flip-card').forEach(card => {
+        card.addEventListener('click', () => {
+          document.querySelectorAll('.flip-card.tapped').forEach(c => {
+            if (c !== card) c.classList.remove('tapped');
+          });
+          card.classList.toggle('tapped');
+        });
+      });
+    }
   </script>
 </body>
 </html>

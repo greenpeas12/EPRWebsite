@@ -1,0 +1,882 @@
+HEAD
+html<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Circulogy — Act Circular Now</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Fredoka+One&display=swap" rel="stylesheet">
+
+CSS VARIABLES + GLOBAL RESET
+css:root {
+  --teal: #34A08E;
+  --green: #5CAB3A;
+  --dark-turquoise: #0097B2;
+  --black: #111111;
+  --white: #FFFFFF;
+  --bg-light: #F7F7F5;
+  --text-muted: #777777;
+  --gradient-primary: linear-gradient(135deg, #0097B2 0%, #34A08E 50%, #5CAB3A 100%);
+  --gradient-text: linear-gradient(135deg, #34A08E, #5CAB3A);
+  --nav-height: 68px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Poppins', sans-serif;
+  color: var(--black);
+  background: var(--white);
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+section { padding: 88px 0; }
+
+@media (max-width: 768px) {
+  .container { padding: 0 20px; }
+  section { padding: 56px 0; }
+}
+
+.eyebrow {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--teal);
+  display: block;
+  margin-bottom: 12px;
+}
+
+h2 {
+  font-weight: 300;
+  font-size: 38px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+h3 {
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+
+p {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--text-muted);
+}
+
+.gradient-text {
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@media (max-width: 768px) { h2 { font-size: 26px; } }
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--teal);
+  color: white;
+  padding: 11px 22px;
+  border-radius: 7px;
+  border: none;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+  white-space: nowrap;
+}
+.btn-primary:hover { background: var(--dark-turquoise); transform: translateY(-1px); }
+
+.btn-ghost-white {
+  display: inline-flex;
+  align-items: center;
+  background: transparent;
+  color: white;
+  padding: 11px 22px;
+  border-radius: 7px;
+  border: 1.5px solid rgba(255,255,255,0.5);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.btn-ghost-white:hover { background: white; color: var(--teal); border-color: white; }
+
+.fade-up {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+.fade-up:nth-child(2) { transition-delay: 0.08s; }
+.fade-up:nth-child(3) { transition-delay: 0.16s; }
+.fade-up:nth-child(4) { transition-delay: 0.24s; }
+
+NAV CSS
+cssnav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--nav-height);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  padding: 0 48px;
+  transition: background 0.35s ease, backdrop-filter 0.35s ease, box-shadow 0.35s ease;
+}
+nav.scrolled {
+  background: rgba(255,255,255,0.78);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.07);
+}
+
+.nav-inner {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+.logo {
+  font-weight: 600;
+  font-size: 18px;
+  color: white;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 0.3s;
+}
+.logo sup { font-size: 8px; vertical-align: super; }
+nav.scrolled .logo { color: var(--teal); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 0;
+  margin: 0; padding: 0;
+}
+
+.nav-links > li { position: relative; }
+
+.nav-links > li > a {
+  font-size: 13px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.88);
+  text-decoration: none;
+  padding: 8px 13px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.2s;
+  white-space: nowrap;
+  cursor: pointer;
+}
+nav.scrolled .nav-links > li > a { color: #333; }
+.nav-links > li > a:hover { color: var(--teal) !important; }
+
+.nav-arrow {
+  width: 8px; height: 8px;
+  display: inline-block;
+  transition: transform 0.2s;
+  flex-shrink: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='white' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+nav.scrolled .nav-arrow {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23333' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.nav-links > li:hover .nav-arrow { transform: rotate(180deg); }
+
+.dropdown {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 210px;
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 10px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.10);
+  padding: 6px 0;
+  z-index: 200;
+  border: 1px solid rgba(0,0,0,0.05);
+}
+.nav-links > li:hover .dropdown { display: block; }
+.dropdown a {
+  display: block;
+  padding: 9px 18px;
+  font-size: 13px;
+  font-weight: 400;
+  color: #333 !important;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+.dropdown a:hover {
+  background: rgba(52,160,142,0.07);
+  color: var(--teal) !important;
+}
+
+.nav-eprtool {
+  background: var(--teal);
+  color: white !important;
+  padding: 8px 16px;
+  border-radius: 18px;
+  font-weight: 500;
+  font-size: 13px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.2s, transform 0.15s;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.nav-eprtool:hover { background: var(--dark-turquoise); transform: translateY(-1px); }
+.eprtool-arrow {
+  background: rgba(255,255,255,0.22);
+  border-radius: 50%;
+  width: 16px; height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+.hamburger span {
+  display: block;
+  width: 20px; height: 1.5px;
+  background: white;
+  border-radius: 2px;
+  transition: background 0.3s;
+}
+nav.scrolled .hamburger span { background: var(--black); }
+
+.mobile-nav-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  z-index: 999;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+.mobile-nav-overlay.open { display: flex; }
+.mobile-nav-overlay a {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--black);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.mobile-nav-overlay a:hover { color: var(--teal); }
+.mobile-close {
+  position: absolute;
+  top: 22px; right: 22px;
+  font-size: 22px;
+  cursor: pointer;
+  color: var(--black);
+  background: none;
+  border: none;
+  line-height: 1;
+}
+
+@media (max-width: 860px) {
+  .nav-links { display: none; }
+  .nav-eprtool { display: none; }
+  .hamburger { display: flex; }
+  nav { padding: 0 20px; }
+}
+NAV HTML — order: Solutions, Products (with dropdown), About Us, EPRTool pill
+html<nav id="main-nav">
+  <div class="nav-inner">
+    <a href="#" class="logo">Circulogy<sup>™</sup></a>
+
+    <ul class="nav-links">
+      <li>
+        <a href="solutions.html">Solutions</a>
+      </li>
+      <li>
+        <a href="#">Products <span class="nav-arrow"></span></a>
+        <div class="dropdown">
+          <a href="products-takeback.html">Takeback Program</a>
+          <a href="products-ewaste.html">E-Waste Management</a>
+          <a href="products-compliance.html">Compliance</a>
+          <a href="products-awareness.html">Awareness Programs</a>
+          <a href="products-secondary.html">Secondary Material Selling</a>
+        </div>
+      </li>
+      <li>
+        <a href="about.html">About Us</a>
+      </li>
+    </ul>
+
+    <a href="eprtool.html" class="nav-eprtool">
+      EPRTool <span class="eprtool-arrow">→</span>
+    </a>
+
+    <button class="hamburger" id="hamburger"
+      onclick="document.getElementById('mobileNav').classList.add('open')">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-nav-overlay" id="mobileNav">
+  <button class="mobile-close"
+    onclick="document.getElementById('mobileNav').classList.remove('open')">✕</button>
+  <a href="solutions.html"
+    onclick="document.getElementById('mobileNav').classList.remove('open')">Solutions</a>
+  <a href="#"
+    onclick="document.getElementById('mobileNav').classList.remove('open')">Products</a>
+  <a href="about.html"
+    onclick="document.getElementById('mobileNav').classList.remove('open')">About Us</a>
+  <a href="eprtool.html" class="btn-primary"
+    onclick="document.getElementById('mobileNav').classList.remove('open')">EPRTool →</a>
+</div>
+
+SECTION 1 — HERO: animated CSS background, no static photo
+the hero uses a pure CSS animated background — no image files, no external libraries. dark base with floating glowing orbs and drifting particle lines that suggest mineral extraction and flow. the four direction words are: beauty, aesthetic, storytelling, authenticity.
+css#hero {
+  height: 100vh;
+  min-height: 580px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #0a0f0e;
+}
+
+/* animated gradient base that slowly shifts */
+#hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 20% 50%, rgba(0,151,178,0.18) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 20%, rgba(92,171,58,0.12) 0%, transparent 55%),
+              radial-gradient(ellipse at 60% 80%, rgba(52,160,142,0.10) 0%, transparent 50%);
+  animation: bgShift 12s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+@keyframes bgShift {
+  0%   { opacity: 0.7; transform: scale(1); }
+  100% { opacity: 1; transform: scale(1.08); }
+}
+
+/* floating orbs representing minerals */
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-orb-1 {
+  width: 320px; height: 320px;
+  background: radial-gradient(circle, rgba(0,151,178,0.22) 0%, transparent 70%);
+  top: 10%; right: 15%;
+  animation: orbFloat1 14s ease-in-out infinite;
+}
+.hero-orb-2 {
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(92,171,58,0.18) 0%, transparent 70%);
+  bottom: 20%; right: 30%;
+  animation: orbFloat2 18s ease-in-out infinite;
+}
+.hero-orb-3 {
+  width: 140px; height: 140px;
+  background: radial-gradient(circle, rgba(52,160,142,0.25) 0%, transparent 70%);
+  top: 55%; right: 8%;
+  animation: orbFloat3 10s ease-in-out infinite;
+}
+.hero-orb-4 {
+  width: 80px; height: 80px;
+  background: radial-gradient(circle, rgba(0,151,178,0.35) 0%, transparent 70%);
+  top: 25%; right: 40%;
+  animation: orbFloat4 8s ease-in-out infinite;
+}
+
+@keyframes orbFloat1 {
+  0%, 100% { transform: translate(0, 0); }
+  33%       { transform: translate(-24px, 18px); }
+  66%       { transform: translate(16px, -12px); }
+}
+@keyframes orbFloat2 {
+  0%, 100% { transform: translate(0, 0); }
+  40%       { transform: translate(20px, -28px); }
+  70%       { transform: translate(-14px, 10px); }
+}
+@keyframes orbFloat3 {
+  0%, 100% { transform: translate(0, 0); }
+  50%       { transform: translate(-18px, -22px); }
+}
+@keyframes orbFloat4 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%       { transform: translate(12px, 16px) scale(1.2); }
+}
+
+/* drifting particle dots */
+.hero-particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  background: rgba(52,160,142,0.5);
+}
+.hero-particle:nth-child(1)  { width:3px; height:3px; top:18%; left:62%; animation: particleDrift 9s  ease-in-out infinite; }
+.hero-particle:nth-child(2)  { width:2px; height:2px; top:40%; left:75%; animation: particleDrift 13s ease-in-out infinite 2s; background: rgba(0,151,178,0.6); }
+.hero-particle:nth-child(3)  { width:4px; height:4px; top:65%; left:55%; animation: particleDrift 11s ease-in-out infinite 1s; background: rgba(92,171,58,0.5); }
+.hero-particle:nth-child(4)  { width:2px; height:2px; top:30%; left:85%; animation: particleDrift 7s  ease-in-out infinite 3s; }
+.hero-particle:nth-child(5)  { width:3px; height:3px; top:75%; left:70%; animation: particleDrift 15s ease-in-out infinite 0.5s; background: rgba(0,151,178,0.4); }
+.hero-particle:nth-child(6)  { width:2px; height:2px; top:50%; left:90%; animation: particleDrift 10s ease-in-out infinite 4s; }
+.hero-particle:nth-child(7)  { width:3px; height:3px; top:85%; left:45%; animation: particleDrift 12s ease-in-out infinite 1.5s; background: rgba(52,160,142,0.3); }
+.hero-particle:nth-child(8)  { width:2px; height:2px; top:12%; left:80%; animation: particleDrift 8s  ease-in-out infinite 2.5s; }
+
+@keyframes particleDrift {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.6; }
+  25%       { transform: translate(-8px, -12px) scale(1.3); opacity: 1; }
+  50%       { transform: translate(6px, -6px) scale(0.8); opacity: 0.4; }
+  75%       { transform: translate(-4px, 10px) scale(1.1); opacity: 0.8; }
+}
+
+/* flowing connection lines — SVG-like effect with CSS */
+.hero-line {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  border-radius: 1px;
+  background: linear-gradient(90deg, transparent, rgba(52,160,142,0.3), transparent);
+  animation: linePulse 6s ease-in-out infinite;
+}
+.hero-line-1 { width: 180px; height: 1px; top: 28%; right: 18%; transform: rotate(-18deg); animation-delay: 0s; }
+.hero-line-2 { width: 120px; height: 1px; top: 52%; right: 28%; transform: rotate(12deg); animation-delay: 2s; }
+.hero-line-3 { width: 90px;  height: 1px; top: 68%; right: 12%; transform: rotate(-8deg); animation-delay: 4s; background: linear-gradient(90deg, transparent, rgba(0,151,178,0.25), transparent); }
+
+@keyframes linePulse {
+  0%, 100% { opacity: 0.2; transform-origin: left; scaleX: 0.8; }
+  50%       { opacity: 0.7; }
+}
+
+/* text overlay sits on left, z above animation */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 520px;
+  padding-top: var(--nav-height);
+}
+.hero-content h1 {
+  font-weight: 300;
+  font-size: 46px;
+  line-height: 1.12;
+  color: white;
+  letter-spacing: -0.025em;
+  margin-bottom: 18px;
+}
+.hero-sub {
+  font-size: 15px;
+  line-height: 1.75;
+  color: rgba(255,255,255,0.68);
+  max-width: 420px;
+  margin-bottom: 32px;
+}
+.hero-cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+
+@media (max-width: 768px) {
+  .hero-content { max-width: 100%; text-align: center; }
+  .hero-content h1 { font-size: 28px; }
+  .hero-sub { font-size: 13px; max-width: 100%; }
+  .hero-cta-row { justify-content: center; }
+  .hero-orb-1 { width: 200px; height: 200px; }
+  .hero-orb-2, .hero-orb-3, .hero-orb-4 { display: none; }
+}
+@media (max-width: 480px) {
+  .hero-cta-row { flex-direction: column; }
+  .hero-cta-row a { width: 100%; justify-content: center; }
+  .hero-content h1 { font-size: 26px; }
+}
+HERO HTML
+html<section id="hero">
+  <!-- animated orbs -->
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-orb hero-orb-3"></div>
+  <div class="hero-orb hero-orb-4"></div>
+  <!-- drifting particles -->
+  <div class="hero-particle"></div>
+  <div class="hero-particle"></div>
+  <div class="hero-particle"></div>
+  <div class="hero-particle"></div>
+  <div class="hero-particle"></div>
+  <div class="hero-particle"></div>
+  <div class="hero-particle"></div>
+  <div class="hero-particle"></div>
+  <!-- flowing lines -->
+  <div class="hero-line hero-line-1"></div>
+  <div class="hero-line hero-line-2"></div>
+  <div class="hero-line hero-line-3"></div>
+
+  <div class="container">
+    <div class="hero-content">
+      <h1>the world is running out of the materials that run the world.</h1>
+      <p class="hero-sub">circulogy recovers critical minerals and rare earth elements from end-of-life electronics — and builds the compliance infrastructure that makes it mandatory.</p>
+      <div class="hero-cta-row">
+        <a href="#circulogy-loop" class="btn-primary">see what we do</a>
+        <a href="#approach" class="btn-ghost-white">our approach</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+SECTION 2 — MINERAL STORY: hover-to-flip, no plus button
+flip is triggered purely by CSS hover on .flip-card. no JS click handler, no button inside the card.
+css#minerals { background: var(--white); position: relative; overflow: hidden; }
+.minerals-intro { max-width: 480px; margin-bottom: 40px; }
+.minerals-intro h2 { margin-bottom: 6px; }
+.minerals-intro p { font-size: 14px; }
+
+.flip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+@media (max-width: 860px) { .flip-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .flip-grid { grid-template-columns: 1fr; } }
+
+.flip-card {
+  height: 240px;
+  perspective: 1000px;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+.flip-card-inner {
+  width: 100%; height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.4,0,0.2,1);
+  border-radius: 10px;
+}
+
+/* hover triggers flip — pure CSS, no JS */
+.flip-card:hover .flip-card-inner { transform: rotateY(180deg); }
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.flip-card-front {
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px;
+  filter: grayscale(100%);
+  position: relative;
+}
+
+/* teal-green overlay on greyscale image */
+.flip-card-front::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0,151,178,0.60) 0%,
+    rgba(52,160,142,0.25) 45%,
+    rgba(0,0,0,0.28) 100%
+  );
+  z-index: 1;
+  border-radius: 10px;
+}
+
+.flip-front-content {
+  position: relative;
+  z-index: 2;
+}
+
+.flip-card-front h3 {
+  color: white;
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+/* subtle "hover to discover" hint */
+.flip-hint {
+  font-size: 10px;
+  color: rgba(255,255,255,0.55);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  display: block;
+  margin-top: 4px;
+}
+
+.flip-card-back {
+  background: white;
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px;
+  border-top: 2px solid var(--teal);
+  box-shadow: 0 2px 20px rgba(0,0,0,0.07);
+}
+.flip-mineral-name {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--teal);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  display: block;
+}
+.flip-card-back p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #444;
+  margin: 0;
+}
+
+/* on touch devices, fall back to tap-to-flip via JS class */
+.flip-card.tapped .flip-card-inner { transform: rotateY(180deg); }
+MINERAL HTML — 6 cards, hover flip, no buttons
+html<section id="minerals">
+  <div class="container">
+    <div class="minerals-intro fade-up">
+      <span class="eyebrow">WHY WE EXIST</span>
+      <h2>every device hides a <span class="gradient-text">mineral story.</span></h2>
+      <p>the materials powering the global economy are finite, recoverable, and being lost at scale.</p>
+    </div>
+    <div class="flip-grid">
+
+      <div class="flip-card fade-up">
+        <div class="flip-card-inner">
+          <div class="flip-card-front" style="background-image:url('https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80')">
+            <div class="flip-front-content">
+              <h3>Copper</h3>
+              <span class="flip-hint">hover to discover</span>
+            </div>
+          </div>
+          <div class="flip-card-back">
+            <span class="flip-mineral-name">Copper</span>
+            <p>Found in virtually every electronic device. One tonne of e-waste contains 10× more copper than a tonne of mined ore.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card fade-up">
+        <div class="flip-card-inner">
+          <div class="flip-card-front" style="background-image:url('https://images.unsplash.com/photo-1610375461246-83df859d849d?w=600&q=80')">
+            <div class="flip-front-content">
+              <h3>Lithium</h3>
+              <span class="flip-hint">hover to discover</span>
+            </div>
+          </div>
+          <div class="flip-card-back">
+            <span class="flip-mineral-name">Lithium</span>
+            <p>The backbone of rechargeable batteries. Global demand is projected to increase 40× by 2040.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card fade-up">
+        <div class="flip-card-inner">
+          <div class="flip-card-front" style="background-image:url('https://images.unsplash.com/photo-1588508065123-287b28e013da?w=600&q=80')">
+            <div class="flip-front-content">
+              <h3>Cobalt</h3>
+              <span class="flip-hint">hover to discover</span>
+            </div>
+          </div>
+          <div class="flip-card-back">
+            <span class="flip-mineral-name">Cobalt</span>
+            <p>Critical for battery cathodes. Over 70% of global supply comes from a single region — making recovery urgent.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card fade-up">
+        <div class="flip-card-inner">
+          <div class="flip-card-front" style="background-image:url('https://images.unsplash.com/photo-1601598851547-4302969d0614?w=600&q=80')">
+            <div class="flip-front-content">
+              <h3>Gold</h3>
+              <span class="flip-hint">hover to discover</span>
+            </div>
+          </div>
+          <div class="flip-card-back">
+            <span class="flip-mineral-name">Gold</span>
+            <p>A tonne of mobile phones contains 300g of gold — 80× the concentration found in the richest gold mines.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card fade-up">
+        <div class="flip-card-inner">
+          <div class="flip-card-front" style="background-image:url('https://images.unsplash.com/photo-1555664424-778a1e5e1b48?w=600&q=80')">
+            <div class="flip-front-content">
+              <h3>Indium</h3>
+              <span class="flip-hint">hover to discover</span>
+            </div>
+          </div>
+          <div class="flip-card-back">
+            <span class="flip-mineral-name">Indium</span>
+            <p>Used in every LCD and touchscreen. No viable synthetic substitute currently exists.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card fade-up">
+        <div class="flip-card-inner">
+          <div class="flip-card-front" style="background-image:url('https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=600&q=80')">
+            <div class="flip-front-content">
+              <h3>Rare Earths</h3>
+              <span class="flip-hint">hover to discover</span>
+            </div>
+          </div>
+          <div class="flip-card-back">
+            <span class="flip-mineral-name">Rare Earth Elements</span>
+            <p>17 elements critical to motors, turbines, and defence. Less than 1% is currently recovered from e-waste.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+SECTIONS 3–9 + FOOTER: identical to previous prompt
+copy sections 3 through 9 and the footer exactly from the previous complete prompt. that includes:
+
+section 3: the problem (dark bg, 3 cards, pull quote, SVG line icons)
+section 4: circulogy loop (4 cards, SVG line icons, learn more links)
+section 5: our approach (2×3 grid, SVG line icons)
+section 6: global scale (gradient bg, 3 stat counters with animation)
+section 7: recognition (logo placeholders, cert badges)
+section 8: who we serve (3 cards, SVG line icons, CTA buttons)
+section 9: footer CTA (gradient bg, act circular now)
+footer: dark bg, 4-col grid, contact us + careers + partner with us at bottom
+
+all SVG icons, all copy, all CSS from those sections carries over unchanged.
+
+JAVASCRIPT
+javascript// nav scroll behavior
+const nav = document.getElementById('main-nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// fade-up scroll reveal
+const fadeEls = document.querySelectorAll('.fade-up');
+const fadeObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      fadeObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+fadeEls.forEach(el => fadeObserver.observe(el));
+
+// hero content visible immediately without waiting for scroll
+document.querySelectorAll('#hero .fade-up').forEach(el => {
+  setTimeout(() => el.classList.add('visible'), 150);
+});
+
+// stat counter animation on scroll
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target);
+  const suffix = el.dataset.suffix || '';
+  let current = 0;
+  const duration = 1600;
+  const step = target / (duration / 16);
+  const timer = setInterval(() => {
+    current += step;
+    if (current >= target) {
+      el.textContent = target + suffix;
+      clearInterval(timer);
+    } else {
+      el.textContent = Math.floor(current) + suffix;
+    }
+  }, 16);
+}
+const statObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      animateCounter(entry.target);
+      statObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.stat-number').forEach(el => statObserver.observe(el));
+
+// touch device fallback for mineral flip cards
+// on touch screens hover doesn't fire, so tap adds/removes .tapped class
+if ('ontouchstart' in window) {
+  document.querySelectorAll('.flip-card').forEach(card => {
+    card.addEventListener('click', () => {
+      // close any other open card first
+      document.querySelectorAll('.flip-card.tapped').forEach(c => {
+        if (c !== card) c.classList.remove('tapped');
+      });
+      card.classList.toggle('tapped');
+    });
+  });
+}
+
+FINAL RULES
+
+single index.html, no external JS, no frameworks
+zero emojis anywhere in the entire file
+all icons are inline SVG: stroke:var(--teal); fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round
+mineral card flip is CSS hover only on desktop, JS tap fallback on touch devices
+hero background is pure CSS animation — no image files, no canvas, no external libraries
+no image of trash cans, recycling bins, or generic sustainability stock photos
+smooth scroll: html { scroll-behavior: smooth; }
+section IDs: hero, minerals, problem, circulogy-loop, approach, scale, recognition, serve, footer-cta
+no lorem ipsum — use exact copy provided above
+code commented clearly by section name
